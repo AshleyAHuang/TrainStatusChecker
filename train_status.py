@@ -23,7 +23,6 @@ discord_webhook = os.environ.get("DISCORD_WEBHOOK_URL")
 refresh_token = os.environ.get("RTT_REFRESH_TOKEN")
 routes_env = os.environ.get("ROUTES", "LST:BIS")
 notify_always = os.environ.get("NOTIFY_ALWAYS", "false").lower() == "true"
-delay_threshold_mins = int(os.environ.get("DELAY_THRESHOLD_MINS", "5"))
 operator_codes_env = os.environ.get("OPERATOR_CODES", "LE,SX")
 
 if not discord_webhook:
@@ -31,6 +30,11 @@ if not discord_webhook:
     sys.exit(1)
 if not refresh_token:
     print("Error: RTT_REFRESH_TOKEN is not set.")
+    sys.exit(1)
+try:
+    delay_threshold_mins = int(os.environ.get("DELAY_THRESHOLD_MINS", "5"))
+except ValueError:
+    print("Error: DELAY_THRESHOLD_MINS must be a whole number.")
     sys.exit(1)
 
 routes = []
