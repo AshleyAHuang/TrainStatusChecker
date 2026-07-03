@@ -4,7 +4,7 @@ import requests
 RTT_BASE = "https://data.rtt.io"
 
 
-def get_auth_headers(refresh_token):
+def get_auth_headers(refresh_token: str) -> dict[str, str]:
     """Exchange an RTT refresh token for a short-lived access token and return auth headers."""
     print("Obtaining API access token...")
     r = requests.get(
